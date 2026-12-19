@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f8f7" />
+  <meta name="description" content="Join the clinic queue from home and arrive closer to your turn." />
+  <title>CareQueue — Clinic Queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="CareQueue home"><span class="brand-mark">✚</span><span>care<span class="brand-accent">queue</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home">For patients</button>
+        <button class="nav-link" data-view="reception">Reception</button>
+        <button class="nav-link" data-view="doctor">Doctor view</button>
+      </nav>
+      <button class="demo-pill" id="reset-demo" title="Restore sample queue"><span class="live-dot"></span> Live demo <span class="reset-icon">↻</span></button>
+    </header>
+
+    <main>
+      <section class="view active" id="home-view">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> A calmer way to see your doctor</div>
+            <h1>Skip the unnecessary<br class="desktop-only"> waiting-room wait.</h1>
+            <p class="hero-lede">Take a token from home, follow the queue, and arrive when it’s nearly your turn.</p>
+            <div class="hero-actions"><button class="button button-primary button-large" data-action="join">Join queue <span>→</span></button><span class="today-status"><i class="status-dot"></i><b id="clinic-status">Open today</b><small id="today-hours"></small></span></div>
+            <div class="steps-row">
+              <div><span class="step-icon">01</span><b>Book your token</b><small>In a few seconds</small></div>
+              <div><span class="step-icon">02</span><b>Track the queue</b><small>Know when to leave</small></div>
+              <div><span class="step-icon">03</span><b>Arrive closer</b><small>Less time waiting</small></div>
+            </div>
+          </div>
+          <aside class="clinic-card">
+            <div class="card-top"><div class="clinic-emblem">✚</div><span class="open-tag"><i></i> TODAY’S CLINIC</span></div>
+            <h2 id="clinic-name">Meadow Care Clinic</h2><p class="doctor-name" id="doctor-name">Dr. Ananya Rao</p><span class="specialty" id="specialty">General Physician</span>
+            <div class="clinic-divider"></div>
+            <div class="clinic-detail"><span class="detail-icon">◷</span><span><small>CONSULTATION HOURS</small><b id="clinic-hours">Mon – Sat · 9:00 AM – 1:00 PM</b></span></div>
+            <div class="clinic-detail"><span class="detail-icon">⌖</span><span><small>CLINIC ADDRESS</small><b id="clinic-address">12 Lake View Road, Bengaluru</b></span></div>
+            <div class="clinic-foot"><span><i class="status-dot"></i> Queue is open</span><span class="queue-count"><b id="waiting-count">5</b> waiting</span></div>
+          </aside>
+        </div>
+        <section class="patient-panel" id="patient-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR VISIT, MADE SIMPLE</div><h2>Join today’s queue</h2><p>Enter a few details to get your token. No account needed.</p></div><span class="secure-note">⌑ &nbsp;Your details stay private</span></div>
+          <div class="queue-preview" id="queue-preview"></div>
+          <button class="button button-primary button-large join-main" data-action="join">Join queue <span>→</span></button>
+          <p class="fine-print">We only ask for the details needed to manage your place in the queue. Please don’t include sensitive medical information.</p>
+        </section>
+        <section class="patient-token-panel hidden" id="my-token-panel"></section>
+        <section class="how-section"><div><div class="eyebrow">A LITTLE MORE PEACE OF MIND</div><h2>Your visit, on your time.</h2></div><div class="how-copy"><p>Check the live queue before you head out. Your wait time is an estimate based on the clinic’s average consultation time.</p><a class="text-link" id="whatsapp-link" href="#" target="_blank" rel="noreferrer">Questions? Message the clinic on WhatsApp ↗</a></div></section>
+        <footer><span>© 2026 <b id="footer-clinic">Meadow Care Clinic</b></span><span>Digital tokens for more comfortable clinic visits</span><button data-action="privacy">Privacy</button></footer>
+      </section>
+
+      <section class="view dashboard-view" id="reception-view">
+        <div class="dash-head"><div><div class="eyebrow">FRONT DESK</div><h1>Good morning, Reception</h1><p id="reception-date">Here’s the queue for today.</p></div><div class="dash-head-actions"><button class="button button-secondary" data-action="add-walkin">＋ Add walk-in</button></div></div>
+        <div class="stats-grid"><div class="stat-card"><span>NOW SERVING</span><strong id="stat-current">#18</strong><small id="stat-current-name">No patient in room</small></div><div class="stat-card"><span>WAITING</span><strong id="stat-waiting">5</strong><small>patients in today’s queue</small></div><div class="stat-card"><span>COMPLETED</span><strong id="stat-completed">18</strong><small>visits today</small></div><div class="stat-card"><span>AVG. CONSULT</span><strong><span id="avg-minutes">5</span><em> min</em></strong><small>used for wait estimate</small></div></div>
+        <div class="queue-card"><div class="queue-card-head"><div><h2>Today’s queue</h2><p>Manage tokens as patients arrive</p></div><div class="head-controls"><label class="avg-control">Avg. consult <input id="avg-input" type="number" min="1" max="60" value="5"><span>min</span></label><button class="button button-secondary button-sm" data-action="add-walkin">＋ Walk-in</button></div></div><div class="queue-table-wrap"><table><thead><tr><th>TOKEN</th><th>PATIENT</th><th>PHONE</th><th>BOOKED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="queue-table"></tbody></table><div id="empty-queue" class="empty-state hidden">No patients in the queue yet. Add a walk-in or share the patient page.</div></div></div>
+        <div class="reception-bottom"><div class="current-call-card"><div><div class="eyebrow">CURRENTLY SERVING</div><div class="current-call"><span id="current-token">#18</span><div><b id="current-name">Ready for next patient</b><small id="current-state">Call the next person when ready</small></div></div></div><button class="button button-primary next-button" data-action="next">Next patient <span>→</span></button></div><div class="next-up-card"><div class="eyebrow">COMING UP NEXT</div><div class="next-up-list" id="next-up"></div></div></div>
+      </section>
+
+      <section class="view dashboard-view doctor-view" id="doctor-view">
+        <div class="doctor-top"><div class="eyebrow">DOCTOR VIEW <span class="live-label"><i></i> LIVE QUEUE</span></div><p id="doctor-clinic">Meadow Care Clinic · Consultation room</p></div>
+        <div class="doctor-card"><div class="doctor-card-header"><div><div class="eyebrow">CURRENT PATIENT</div><h1>Ready when you are.</h1></div><span class="doctor-date" id="doctor-clock"></span></div><div class="serving-block"><div class="token-big" id="doctor-current">—</div><div class="serving-details"><span class="status-chip status-serving">● &nbsp;Serving now</span><h2 id="doctor-current-name">No patient called yet</h2><p id="doctor-current-phone">Call the next patient to begin.</p></div></div><div class="doctor-next-section"><div class="eyebrow">UP NEXT</div><div id="doctor-next" class="doctor-next-list"></div></div><button class="button button-primary doctor-next-button" data-action="next">Next patient <span>→</span></button><p class="doctor-hint">This updates the queue for reception and patients.</p></div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-action="close-modal" aria-label="Close">×</button><div id="modal-content"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
