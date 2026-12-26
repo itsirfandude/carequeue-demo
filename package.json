@@ -1,0 +1,21 @@
+{
+  "name": "tokenq-clinic-queue",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.2.0",
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "scripts": {
+    "local": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "devDependencies": {
+    "vercel": "^69.10.0"
+  }
+}
