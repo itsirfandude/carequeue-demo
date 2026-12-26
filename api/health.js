@@ -47,11 +47,15 @@ export default async function handler(req, res) {
       AND status IN ('Waiting','Called')) AS available`;
     return json(res, 200, { ok: true, database: 'connected', schema: 'ready', queue: 'ready' });
   } catch (error) {
+    const safeMessage = String(error?.message || '')
+      .replace(/postgres(?:ql)?:\/\/[^\s"'`]+/gi, '[connection hidden]')
+      .slice(0, 160);
     return json(res, 503, {
       ok: false,
       step,
       database: 'query-failed',
       errorName: error?.name || 'Error',
+      message: safeMessage,
       code: typeof error?.code === 'string' ? error.code : null,
       causeCode: typeof error?.cause?.code === 'string' ? error.cause.code : null
     });
