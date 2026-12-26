@@ -4,7 +4,7 @@ TOKENQ now has a browser client, Vercel serverless API, and Postgres-backed queu
 
 ## What you need
 
-- Node.js 20 or newer
+- Node.js 24.x (the project is pinned to match Vercel Functions)
 - A Neon Postgres database
 - A Vercel account for hosted deployment
 
