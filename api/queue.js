@@ -107,6 +107,11 @@ export default async function handler(req, res) {
     }
     return json(res, 400, { error: 'Unknown queue action.' });
   } catch (error) {
+    console.error('TOKENQ_QUEUE_ERROR', {
+      name: error?.name || 'Error',
+      code: typeof error?.code === 'string' ? error.code : null,
+      causeCode: typeof error?.cause?.code === 'string' ? error.cause.code : null
+    });
     const status = error?.message === 'DATABASE_NOT_CONFIGURED' ? 503 : 500;
     return json(res, status, { error: errorMessage(error) });
   }
